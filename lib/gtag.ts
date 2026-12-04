@@ -29,6 +29,13 @@ export function grantAdConsent() {
   });
 }
 
+/** Floating WhatsApp button click: a GTM-friendly dataLayer event for the ads team. */
+export function trackWhatsAppClick() {
+  if (typeof window === "undefined") return;
+  const w = window as typeof window & { dataLayer?: unknown[] };
+  (w.dataLayer = w.dataLayer || []).push({ event: "whatsapp_click", click_location: "floating_button" });
+}
+
 /** Fired when a visitor confirms a booking via WhatsApp (the conversion moment). */
 export function trackBookingConversion(valueIdr: number) {
   // GA4 lead event — works immediately, no label needed.
